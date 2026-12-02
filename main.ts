@@ -1,18 +1,24 @@
-// The Most Honest Warning Label for Humans — entry program.
+// Entry for "The Most Honest Warning Label for Humans" (make.fun).
 //
-// Word choice: no sleep/scroll gag and no "five more minutes" line (both
-// are the obvious moves every other entry will make). Instead the label
-// goes deadpan-technical ("This unit") and lands the contrast everyone
-// recognises in themselves: a brain that keeps every lyric from 2009
-// yet cannot recall why it walked into this room. Specific year, real
-// defect, strongest image ("walked into this room") last.
+// The program writes exactly one warning label — a single line of plain
+// text — to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
+// It is fully deterministic: the same fixed string on every run, no
+// randomness, no clock, no network, no input files.
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "WARNING: This unit remembers every lyric from 2009 but cannot recall why it walked into this room.";
+// The label, in a deadpan-technical voice: the human is a "unit" whose
+// memory keeps the wrong things. It remembers a stranger's insult from
+// 2009 word for word, yet forgets why it walked into this room — a
+// contrast almost everyone recognises in themselves, specific enough
+// to quote and gentle enough to laugh at. The punch lands in the
+// handling instruction at the end, as a real label would: the warning
+// is not about what the unit does, but about how fragile it is.
+// 21 words, one line, plain text.
+const LABEL =
+  "WARNING: This unit recalls a stranger's insult from 2009 but not why it entered this room; approach gently, it bruises easily.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+writeFileSync(join(outDir, "entry.txt"), LABEL + "\n", "utf8");
